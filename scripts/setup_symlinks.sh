@@ -162,6 +162,18 @@ if [ -f "$CONFIG_DIR/starship.toml" ]; then
   ok "starship.toml → $CONFIG_DIR/starship.toml"
 fi
 
+# Конфиг trippy живёт в ~/.config/trippy/. Сам trippy скрипт не ставит
+# (cargo install trippy), базы GeoLite2 качает scripts/GeoLiteUpdate.sh.
+if [ -f "$CONFIG_DIR/trippy.toml" ]; then
+  mkdir -p "$HOME/.config/trippy"
+  if [ -f "$HOME/.config/trippy/trippy.toml" ] && [ ! -L "$HOME/.config/trippy/trippy.toml" ]; then
+    mv "$HOME/.config/trippy/trippy.toml" "$HOME/.config/trippy/trippy.toml.backup-$(date +%Y%m%d-%H%M%S)"
+    warn "trippy.toml существовал — сохранён как trippy.toml.backup-*"
+  fi
+  ln -sfn "$CONFIG_DIR/trippy.toml" "$HOME/.config/trippy/trippy.toml"
+  ok "trippy.toml → $CONFIG_DIR/trippy.toml"
+fi
+
 # ------------------------------------------------------------
 #  6. Агенты Claude Code
 # ------------------------------------------------------------
