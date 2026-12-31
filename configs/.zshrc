@@ -167,6 +167,7 @@ alias s='cd $(fd --type d --hidden . ~ | fzf)'
 alias back='docker compose exec crawler /teams_con crawl --backfill 1'
 alias cap='claude update'
 alias clac='claude -c'
+alias codexcon='ccon --agent codex'
 alias omaudit='~/.claude/scripts/omnissiah-audit.sh'
 
 # ------------------------------------------------------------
@@ -258,3 +259,6 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 # ------------------------------------------------------------
 [[ -f ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
     source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Added by jcode installer
+export PATH="/home/kratos/.local/bin:$PATH"
